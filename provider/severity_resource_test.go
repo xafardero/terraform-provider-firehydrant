@@ -103,7 +103,7 @@ func TestAccSeverityResource_validateSchemaAttributesSlug(t *testing.T) {
 			},
 			{
 				Config:      testAccSeverityResourceConfig_slugWithInvalidCharacters(rSlug),
-				ExpectError: regexp.MustCompile(`invalid value for slug \(must only include letters, numbers, and hyphens\)`),
+				ExpectError: regexp.MustCompile(`invalid value for slug \(must only include letters, numbers, underscores, and hyphens\)`),
 			},
 		},
 	})
@@ -281,7 +281,7 @@ resource "firehydrant_severity" "test_severity" {
 func testAccSeverityResourceConfig_slugWithInvalidCharacters(rSlug string) string {
 	return fmt.Sprintf(`
 resource "firehydrant_severity" "test_severity" {
-  slug = "INVALID_SLUG%s"
+  slug = "INVALID SLUG%s"
 }`, rSlug)
 }
 

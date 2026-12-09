@@ -41,7 +41,7 @@ func resourcePriority() *schema.Resource {
 				ValidateDiagFunc: validation.ToDiagFunc(
 					validation.All(
 						validation.StringLenBetween(0, 23),
-						validation.StringMatch(regexp.MustCompile(`\A[[:alnum:]-]+\z`), "must only include letters, numbers, and hyphens"),
+						validation.StringMatch(regexp.MustCompile(`\A[[:alnum:]_-]+\z`), "must only include letters, numbers, underscores, and hyphens"),
 					),
 				),
 			},
